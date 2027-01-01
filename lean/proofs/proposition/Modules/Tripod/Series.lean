@@ -63,12 +63,13 @@ theorem positiveGeom (k : ℕ) (hk : 0 < k) (g : PowerSeries ℤ)
       · exact ih _ (by omega)
       · exact le_rfl
 
-theorem preserveSign (f : PowerSeries ℤ) (k n : ℕ) (hk : 3 ≤ k)
-    (prior : ∀ i, i ≤ n → 2 ≤ i → 0 < coeff i f)
-    (reserve : ∀ i, i ≤ n → k < i → 1 < coeff i f)
+theorem preserveSign (f : PowerSeries ℤ) (k n : ℕ) (hk : 3 ≤ k) (ho : k % 2 = 1)
+    (prior : ∀ i, i ≤ n → 2 ≤ i → (if i = 3 then -1 else 0) < coeff i f)
+    (handled : 3 < k → 3 ≤ n → 0 < coeff 3 f)
+    (reserve : ∀ i, i ≤ n → k < i → i % 2 = 0 → 1 < coeff i f)
     (oneLoss : coeff 1 f = -1) (start : coeff 0 f = 1) :
     (∀ i, i ≤ n → 2 ≤ i → 0 < coeff i (f * (1 + X^k))) ∧
-    (∀ i, i ≤ n → k+2 < i → 1 < coeff i (f * (1 + X^k))) := by
+    (∀ i, i ≤ n → k+2 < i → i % 2 = 0 → 1 < coeff i (f * (1 + X^k))) := by
   constructor
   · intro i hi h₂
     rw [mul_add, mul_one, map_add, coeff_mul_X_pow']
@@ -77,36 +78,50 @@ theorem preserveSign (f : PowerSeries ℤ) (k n : ℕ) (hk : 3 ≤ k)
       · subst i
         rw [Nat.sub_self, start]
         have := prior k hi h₂
-        omega
+        split at this <;> omega
       by_cases h' : i = k + 1
       · subst i
         rw [show k+1-k=1 by omega, oneLoss]
-        have := reserve (k+1) hi (by omega)
+        have := reserve (k+1) hi (by omega) (by omega)
         omega
-      exact add_pos (prior i hi h₂) (prior (i-k) (by omega) (by omega))
-    · simpa using prior i hi h₂
-  · intro i hi h₂
+      have ha := prior i hi h₂
+      rw [ite_eq_right (by omega : i ≠ 3)] at ha
+      have hb := prior (i-k) (by omega) (by omega)
+      split at hb <;> omega
+    · rw [add_zero]
+      have ha := prior i hi h₂
+      by_cases h₃ : i = 3
+      · subst i
+        exact handled (by omega) hi
+      rwa [ite_eq_right h₃] at ha
+  · intro i hi h₂ heven
     rw [mul_add, mul_one, map_add, coeff_mul_X_pow', ite_eq_left (by omega : k ≤ i)]
-    have := prior i hi (by omega)
-    have := prior (i-k) (by omega) (by omega)
-    omega
+    have := reserve i hi (by omega) heven
+    have hb := prior (i-k) (by omega) (by omega)
+    split at hb <;> omega
 
 theorem oddFactors (f : PowerSeries ℤ) (n : ℕ)
     (oneLoss : coeff 1 f = -1) (start : coeff 0 f = 1)
-    (prior : ∀ i, i ≤ n → 2 ≤ i → 0 < coeff i f)
-    (reserve : ∀ i, i ≤ n → 3 < i → 1 < coeff i f) (j : ℕ) :
+    (prior : ∀ i, i ≤ n → 2 ≤ i → (if i = 3 then -1 else 0) < coeff i f)
+    (reserve : ∀ i, i ≤ n → 3 < i → i % 2 = 0 → 1 < coeff i f) (j : ℕ) :
     let g := f * ∏ i ∈ Finset.range j, (1 + X^(2*i+3))
-    (∀ i, i ≤ n → 2 ≤ i → 0 < coeff i g) ∧
-    (∀ i, i ≤ n → 2*j+3 < i → 1 < coeff i g) ∧
+    (∀ i, i ≤ n → 2 ≤ i → (if i = 3 then -1 else 0) < coeff i g) ∧
+    (0 < j → ∀ i, i ≤ n → 2 ≤ i → 0 < coeff i g) ∧
+    (∀ i, i ≤ n → 2*j+3 < i → i % 2 = 0 → 1 < coeff i g) ∧
     coeff 1 g = -1 ∧ coeff 0 g = 1 := by
   induction j with
-  | zero => simpa using And.intro prior (And.intro reserve (And.intro oneLoss start))
+  | zero => simp only [Finset.prod_range_zero, mul_one]
+            exact ⟨prior, fun h => by omega, reserve, oneLoss, start⟩
   | succ j ih =>
     dsimp only at *
-    obtain ⟨pos, strong, loss, base⟩ := ih
+    obtain ⟨pos, handled, strong, loss, base⟩ := ih
     rw [Finset.prod_range_succ, ← mul_assoc]
-    obtain ⟨a, b⟩ := preserveSign _ (2*j+3) n (by omega) pos strong loss base
-    refine ⟨a, fun i hi h => b i hi (by omega), ?_, ?_⟩
+    obtain ⟨a, b⟩ := preserveSign _ (2*j+3) n (by omega) (by omega) pos
+      (fun h h₃ => handled (by omega) 3 h₃ (by omega)) strong loss base
+    refine ⟨?_, fun _ => a, fun i hi h => b i hi (by omega), ?_, ?_⟩
+    · intro i hi he
+      have := a i hi he
+      split <;> omega
     · rw [mul_add, mul_one, map_add, coeff_mul_X_pow',
         ite_eq_right (by omega : ¬2*j+3 ≤ 1), add_zero, loss]
     · rw [mul_add, mul_one, map_add, coeff_mul_X_pow',

@@ -132,4 +132,10 @@ theorem pairedSum (x : S) (d y : ℕ → S)
     rw [shift] at h' ⊢
     linear_combination ih + h + h'
 
+theorem residualRearrange (x a b c y z : S) (h : b=x^2*a) :
+    (c-1-b*(c-1+x*a)+a*((1-b)*(c-1)*y))*z-x =
+    ((1-b)*c-(1+x)+b+a*((1-b)*(c-1)*y-x^3*a))*z + x*(z-1) := by
+  rw [h]
+  ring
+
 end Tripod
