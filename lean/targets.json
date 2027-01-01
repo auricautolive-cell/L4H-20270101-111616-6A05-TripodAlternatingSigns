@@ -9,5 +9,34 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20270101-111616-6A05-TripodAlternatingSigns",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "cba65d3aa14ff4ffa81577588a71c79b204032a6387917c9d3c271dc2740d75f",
+      "source": {
+        "revision": "0a82bafb6ef1a1a8181acccaffbb65ebca892eb7",
+        "path": "README.md",
+        "sha256": "9ece85152154b83e4b335e3d8625d880669526da5cca73865b6eaea11a30dc40",
+        "authors": [
+          "George E. Andrews",
+          "Mohamed El Bachraoui"
+        ],
+        "locator": "Section 3, page 9, Conjecture 3.3, sign assertion",
+        "prior_credit": "This statement is due to George E. Andrews and Mohamed El Bachraoui."
+      },
+      "reading": {
+        "en": {
+          "statement": "Writing $a(N)=[q^N]F_{-1,-1,-1}(q)$, one has $(-1)^Na(N)>0$ for every $N\\ge2$.",
+          "title": "Alternating coefficients of the all-negative ordinary tripod series",
+          "value": "Determine the coefficient assertion for alternating coefficients of the all-negative ordinary tripod series in every degree."
+        },
+        "zh": {
+          "statement": "记 $a(N)=[q^N]F_{-1,-1,-1}(q)$。对每个 $N\\ge2$，有 $(-1)^Na(N)>0$。",
+          "title": "普通全负号三叉分拆级数的系数交替符号",
+          "value": "判定该级数在全部指定次数上的系数性质。"
+        }
+      }
+    }
+  }
 }
