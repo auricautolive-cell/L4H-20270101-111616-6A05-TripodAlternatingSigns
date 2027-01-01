@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degrees two and three give one and negative one. The positive degree-one coefficient is intentionally outside the claim.",
+      "clause": "alternating-signs",
+      "conclusion": "Its coefficient has strictly positive sign in even degree and strictly negative sign in odd degree.",
+      "definitions": "The finite coefficient extractor uses the corresponding side spacing, leading monomial weights and tower factors from the pinned displayed definition.",
+      "dependencies": "Finite truncation leaves the compared coefficients unchanged. Weighted rows use the displayed product with the specified spacing.",
+      "hypotheses": "The coefficient is taken from the stated sign specialization of the source series, with the degree bounds in the exact conjecture.",
+      "nonvacuity": "The stated sign choices can all be substituted in the integer series. The explicitly checked low-degree values give an instance of the intended domain.",
+      "quantifiers": "Every degree from two onward in the ordinary series with all signs negative.",
+      "scope_and_credit": "Andrews and El Bachraoui give this exact assertion in the frozen source. The finite checks leave the conjecture's unbounded domain intact.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "84a4a04360335cb941be411029f7da76ff8bf815d0bd9e92f72ff7e91f9f0171",
+  "repository": "lean4human/L4H-20270101-111616-6A05-TripodAlternatingSigns",
+  "reviewer_operation": "site-review-MQUm0OGeyvL-LgGS6Wo5HgGwTLc1rrp3E9W-2wOrA0o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The assigned source proposition concerns every degree from two onward in the ordinary series with all signs negative. Its coefficient has strictly positive sign in even degree and strictly negative sign in odd degree. Degrees two and three give one and negative one. The positive degree-one coefficient is intentionally outside the claim. The Lean clause preserves those restrictions and makes the corresponding assertion on integer coefficients.",
+  "source_digest": "9ece85152154b83e4b335e3d8625d880669526da5cca73865b6eaea11a30dc40",
+  "target_id": "proposition"
+}
